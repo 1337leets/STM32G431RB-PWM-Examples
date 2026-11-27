@@ -1,8 +1,10 @@
-# STM32G431 Nucleo 1 Hz PWM
+# 01: 1 Hz PWM
 
 A minimal STM32CubeIDE project for the NUCLEO-G431RB board. It outputs a 1 Hz square wave with a 50 % duty cycle on PA5 using hardware PWM, with nothing to do in the main loop. It is a small starting point for beginners and hobbyists who need a slow clock signal.
 
 On this board, PA5 also drives the green user LED (LD2), so the LED blinks once per second.
+
+This is the first example of the [STM32G431RB PWM examples](..). Example [02](../02_pot_pwm) drives the same pin with a potentiometer-controlled duty and frequencies from 1 Hz to 20 kHz.
 
 ## How the Frequency Is Set
 
@@ -25,11 +27,7 @@ To get another frequency, change `Period` and `Pulse` in `ClockSignal.ioc` or in
 ## Using It
 
 1. Open STM32CubeIDE and choose File, Import, Existing Projects into Workspace.
-2. Select this folder.
+2. Select this `01_1Hz_PWM` folder.
 3. Connect the board, then build and run the project.
 
 The output is on PA5, which is pin D13 on the Arduino header. It is a 3.3 V signal, so do not drive a load directly from it.
-
-## License
-
-MIT for the project code written here. The files under `Drivers/` and the generated files are from STMicroelectronics and keep their own license terms.

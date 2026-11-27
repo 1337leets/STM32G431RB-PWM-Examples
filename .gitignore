@@ -1,4 +1,10 @@
+*.elf
+*.launch
+*.map
+*.o
+.settings/
 Debug/
 Release/
-*.launch
-.settings/
+__pycache__/
+build/
+third_party/
