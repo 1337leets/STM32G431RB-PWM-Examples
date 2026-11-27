@@ -1,0 +1,21 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain
+        run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi
+      - name: Build examples 02 to 06
+        run: make
+      - name: Host unit tests
+        run: make host-test
+      - name: Cross-check against numpy
+        run: |
+          pip install numpy matplotlib
+          python3 tools/plot_methods.py build/methods.csv
